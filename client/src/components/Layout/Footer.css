@@ -1,3 +1,80 @@
+/* Footer Quote */
+.footer-quote {
+  text-align: center;
+  margin: 40px 0 30px 0;
+}
+.footer-quote h2 {
+  font-family: 'Montserrat', 'Poppins', 'Arial', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  margin: 0 auto;
+}
+
+/* Footer Grid Layout */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  justify-items: center;
+  align-items: flex-start;
+  margin: 0 auto 40px auto;
+  max-width: 1400px;
+}
+
+.footer-section {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 10px;
+  margin-bottom: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.footer-section h3 {
+  font-family: 'Montserrat', 'Poppins', 'Arial', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+  text-align: left;
+}
+.footer-list {
+  list-style: disc outside;
+  margin: 0;
+  padding-left: 28px;
+  text-align: left;
+  min-width: 200px;
+  max-width: 260px;
+  box-sizing: border-box;
+}
+.footer-list li {
+  margin-bottom: 8px;
+  font-size: 0.98rem;
+  color: #f3e8ff;
+  line-height: 1.5;
+  text-align: left;
+}
+
+@media (max-width: 1100px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+@media (max-width: 700px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .footer-quote h2 {
+    font-size: 1.3rem;
+  }
+}
 /* Footer styles */
 .footer {
   background: linear-gradient(135deg, #461053 0%, #3c0e42 50%, #420848 100%);
@@ -9,32 +86,41 @@
   position: relative;
 }
 
-.footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.1);
-  z-index: 1;
+.footer::before 
+.footer-list {
+  list-style: disc;
+  margin: 10px auto 0 auto;
+  padding-left: 1.5em;
+  text-align: left;
+  width: fit-content;
+  min-width: 220px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
-
-.footer-container {
-  position: relative;
-  z-index: 2;
+.footer-list li {
+  margin-bottom: 6px;
+  font-size: 1rem;
+  color: #f3e8ff;
+  line-height: 1.5;
+  text-align: left;
+  width: 100%;
 }
 
 .footer-content {
-  max-width: none;
-  margin: 0;
-  padding: 0 15px;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 20px;
-  text-align: center;
+  max-width: 1400px;
+  margin: 0 auto 0 auto;
+  padding: 0 10px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 64px;
+  text-align: left;
   position: relative;
   z-index: 2;
+  min-height: 1px;
 }
 
 .footer-section:first-child {
@@ -52,15 +138,26 @@
 }
 
 .footer-section {
-  margin-bottom: 10px;
-  text-align: center;
-  padding: 12px 0;
+  margin-bottom: 0;
+  text-align: left;
+  padding: 0 10px;
   background: transparent;
   border-radius: 0;
   backdrop-filter: none;
   border: none;
   transition: all 0.3s ease;
   box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 220px;
+}
+.footer-section h3 {
+  text-align: left !important;
+  width: 100%;
+}
+.footer-list {
+  text-align: left !important;
 }
 
 .footer-section:hover {
@@ -153,15 +250,40 @@
   border-color: rgba(255, 255, 255, 0.4);
 }
 
-.footer-section p,
-.footer-section a {
-  color: #e2e8f0;
-  text-decoration: none;
-  line-height: 1.7;
-  font-weight: 400;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+.footer-section {
+  margin-bottom: 10px;
   text-align: center;
+  padding: 18px 0 10px 0;
+  background: transparent;
+  border-radius: 0;
+  backdrop-filter: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+
+.footer-list {
+  list-style: disc outside;
+  margin: 0;
+  padding-left: 28px;
+  text-align: left;
+  min-width: 200px;
+  max-width: 260px;
+  box-sizing: border-box;
+
+}
+  
+
+.footer-list a {
+  color: #fbbf24;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-list a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
 
 .footer-section a:hover {
   color: #fff;

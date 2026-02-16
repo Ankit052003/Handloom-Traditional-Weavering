@@ -1,3 +1,79 @@
+/* About Cards Grid Layout */
+.about-cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  margin: 48px 0 0 0;
+}
+
+.about-card {
+  background: linear-gradient(135deg, #f8fafc 60%, #e0e7ef 100%);
+  border-radius: 18px;
+  box-shadow: 0 6px 32px 0 rgba(30,41,59,0.10), 0 1.5px 6px 0 rgba(59,130,246,0.08);
+  padding: 36px 28px 28px 28px;
+  min-width: 320px;
+  max-width: 370px;
+  min-height: 390px;
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: stretch;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.about-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 40px 0 rgba(30,41,59,0.16), 0 2px 8px 0 rgba(59,130,246,0.10);
+}
+.about-card-icon img {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 2px 8px #cbd5e1);
+}
+.about-card h2 {
+  margin: 0 0 18px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #1e293b;
+}
+.about-card-items {
+  width: 100%;
+  margin-top: 8px;
+}
+.about-card-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #f1f5f9;
+  border-radius: 10px;
+  padding: 16px 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 4px 0 rgba(30,41,59,0.06);
+  transition: background 0.2s;
+}
+.about-card-item:last-child {
+  margin-bottom: 0;
+}
+.about-card-item:hover {
+  background: #e0e7ef;
+}
+.about-card-item-icon img {
+  width: 32px;
+  height: 32px;
+  margin-top: 2px;
+  filter: drop-shadow(0 1px 4px #cbd5e1);
+}
+
+/* Font classes for main and sub cards */
+.about-main-font {
+  font-family: 'Merriweather', serif;
+}
+.about-sub-font {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
 /* About page styles - Formal Academic Layout */
 .about-page {
   max-width: 1400px;

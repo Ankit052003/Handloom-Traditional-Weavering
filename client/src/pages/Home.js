@@ -2,7 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { articlesAPI } from '../services/api';
 import homeImage from '../assets/home1.jpg';
+import artisanalIcon from '../assets/artisanal.png';
+import sustainableClothingIcon from '../assets/sustainable-clothing.png';
+import culturalIcon from '../assets/cultural.png';
+import naturalIcon from '../assets/economic.png';
+import craftsmanshipIcon from '../assets/artisanal.png';
+import ethicalIcon from '../assets/symbiosis.png';
 import './Home.css';
+import ProductSection from '../components/Home/ProductSection';
 
 const Home = () => {
   const [featuredArticles, setFeaturedArticles] = useState([]);
@@ -13,7 +20,7 @@ const Home = () => {
       try {
         const response = await articlesAPI.getAll({ limit: 3 });
         const articlesData = response.data.articles || response.data || [];
-        setFeaturedArticles(articlesData.slice(0, 3)); // Show only first 3
+        setFeaturedArticles(articlesData.slice(0, 3)); 
       } catch (error) {
         console.error('Error fetching articles:', error);
       } finally {
@@ -49,7 +56,10 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Introduction Section */}
+  {/* Product Section */}
+  <ProductSection />
+
+  {/* Introduction Section */}
       <section className="intro-section">
         <div className="container">
           <div className="intro-content">
@@ -63,25 +73,61 @@ const Home = () => {
         </div>
       </section>
 
+      {/* About/Story Section */}
+      <section className="about-story-section">
+        <div className="about-story-container">
+          <div className="about-story-image">
+            <img src={homeImage} alt="Handloom weaving" loading="lazy" />
+          </div>
+          <div className="about-story-content">
+            <h2>Our Handloom Story</h2>
+            <p>
+              At Handloom Heritage, we believe every thread is a legacy. Our journey began with a vision to revive and celebrate the timeless art of handloom weaving. From the vibrant looms of Odisha to the intricate patterns of Bengal, our artisans pour their heart and soul into every creation.
+            </p>
+            <p>
+              We are more than a marketplace—we are a movement. By connecting you directly with skilled weavers and craftspeople, we ensure that every purchase supports a family, a tradition, and a dream. Explore our curated collections and become a part of the handloom revolution.
+            </p>
+            <div className="about-story-highlights">
+              <div>
+                <img src={naturalIcon} alt="Natural Fibers" style={{width:'28px',height:'28px',marginRight:'8px',verticalAlign:'middle'}} />
+                <strong>100% Natural Fibers</strong>
+              </div>
+              <div>
+                <img src={craftsmanshipIcon} alt="Artisanal Craftsmanship" style={{width:'28px',height:'28px',marginRight:'8px',verticalAlign:'middle'}} />
+                <strong>Artisanal Craftsmanship</strong>
+              </div>
+              <div>
+                <img src={ethicalIcon} alt="Ethical & Sustainable" style={{width:'28px',height:'28px',marginRight:'8px',verticalAlign:'middle'}} />
+                <strong>Ethical & Sustainable</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
       <section className="features-section">
         <div className="container">
           <h2>Why Handloom Matters</h2>
           <div className="features-grid">
             <div className="feature-card">
-              <div className="feature-icon">🎨</div>
+              <div className="feature-icon">
+                <img src={artisanalIcon} alt="Artisanal Craftsmanship" style={{ width: '40px', height: '40px' }} />
+              </div>
               <h3>Artisan Craftsmanship</h3>
               <p>Every thread tells a story of skilled hands and generations of knowledge.</p>
             </div>
-            
             <div className="feature-card">
-              <div className="feature-icon">🌱</div>
+              <div className="feature-icon">
+                <img src={sustainableClothingIcon} alt="Sustainable Fashion" style={{ width: '40px', height: '40px' }} />
+              </div>
               <h3>Sustainable Fashion</h3>
               <p>Eco-friendly processes that respect both tradition and environment.</p>
             </div>
-            
             <div className="feature-card">
-              <div className="feature-icon">🏛️</div>
+              <div className="feature-icon">
+                <img src={culturalIcon} alt="Cultural Heritage" style={{ width: '40px', height: '40px' }} />
+              </div>
               <h3>Cultural Heritage</h3>
               <p>Preserving the techniques and patterns passed down through centuries.</p>
             </div>
@@ -121,10 +167,13 @@ const Home = () => {
       <section className="cta-section">
         <div className="container">
           <div className="cta-content">
-            <h2>Join Our Community</h2>
-            <p>Connect with fellow handloom enthusiasts and artisans worldwide</p>
+            <span className="cta-icon" role="img" aria-label="community">🤝</span>
+            <h2>Be Part of the Handloom Revolution</h2>
+            <p>
+              Join a vibrant community of artisans, weavers, and enthusiasts. Discover, support, and celebrate the timeless beauty of handloom and traditional crafts. Your journey starts here!
+            </p>
             <Link to="/contact" className="btn btn-primary">
-              Get In Touch
+              Join Us Now
             </Link>
           </div>
         </div>
